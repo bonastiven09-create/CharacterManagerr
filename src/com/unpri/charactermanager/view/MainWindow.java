@@ -4,6 +4,7 @@ import java.awt.BorderLayout;
 import java.awt.Cursor;
 import java.awt.Dimension;
 import java.awt.GridLayout;
+import java.awt.Rectangle;
 import java.util.ArrayList;
 import java.util.EnumSet;
 import java.util.Locale;
@@ -14,23 +15,30 @@ import javax.swing.JFrame;
 import javax.swing.JLabel;
 import javax.swing.JPanel;
 import javax.swing.JScrollPane;
+import javax.swing.SwingUtilities;
 import com.unpri.charactermanager.model.Character;
 import com.unpri.charactermanager.model.CharacterType;
+import com.unpri.charactermanager.model.CharacterManager;
 
 public class MainWindow extends JFrame {
 
-    private static final String APP_VERSION = "v0.5";
+    private static final String APP_VERSION = "v0.6";
 
+    private final CharacterManager manager;
     private ArrayList<Character> characterList;
+    private JPanel header;
+    private JPanel cards;
+    private JLabel statusLabel;
 
-    public MainWindow(ArrayList<Character> characterList) {
+    public MainWindow(CharacterManager manager) {
         super("Character Manager " + APP_VERSION);
-        this.characterList = characterList;
+        this.manager = manager;
+        this.characterList = manager.getAllCharacters();
 
         initComponents();
 
         pack();
-        setMinimumSize(new Dimension(560, 380));
+        setMinimumSize(new Dimension(640, 520));
         setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
         setLocationRelativeTo(null);
     }
@@ -39,10 +47,35 @@ public class MainWindow extends JFrame {
         getContentPane().setBackground(AppTheme.BG_MAIN);
         setLayout(new BorderLayout());
 
-        add(createHeaderPanel(), BorderLayout.NORTH);
+        header = createHeaderPanel();
+        add(header, BorderLayout.NORTH);
         add(createListArea(), BorderLayout.CENTER);
         add(createLegendPanel(), BorderLayout.EAST);
-        add(createStatusPanel(), BorderLayout.SOUTH);
+
+        JPanel bottom = new JPanel(new BorderLayout());
+        bottom.add(new CharacterFormPanel(manager, this::refreshList), BorderLayout.CENTER);
+        bottom.add(createStatusPanel(), BorderLayout.SOUTH);
+        add(bottom, BorderLayout.SOUTH);
+    }
+
+    /** Membaca ulang data dari Model lalu menggambar ulang daftar dan ringkasan. */
+    public void refreshList() {
+        characterList = manager.getAllCharacters();
+        cards.removeAll();
+        for (Character c : characterList) {
+            cards.add(createCharacterLabel(c));
+        }
+
+        remove(header);
+        header = createHeaderPanel();
+        add(header, BorderLayout.NORTH);
+        statusLabel.setText("Total: " + characterList.size() + " karakter  |  Siap");
+
+        revalidate();
+        repaint();
+        // gulir ke kartu terakhir setelah layout selesai dihitung
+        SwingUtilities.invokeLater(() ->
+                cards.scrollRectToVisible(new Rectangle(0, cards.getHeight() - 1, 1, 1)));
     }
 
     /** NORTH: judul di kiri, jumlah karakter di kanan. */
@@ -104,7 +137,7 @@ public class MainWindow extends JFrame {
 
     /** CENTER: kartu karakter di dalam JScrollPane. */
     private JScrollPane createListArea() {
-        JPanel cards = new JPanel(new GridLayout(0, 1, 0, 8));
+        cards = new JPanel(new GridLayout(0, 1, 0, 8));
         cards.setBackground(AppTheme.BG_MAIN);
         for (Character c : characterList) {
             cards.add(createCharacterLabel(c));
@@ -182,15 +215,15 @@ public class MainWindow extends JFrame {
         status.setBackground(AppTheme.BG_STATUS);
         status.setBorder(BorderFactory.createEmptyBorder(6, 16, 6, 16));
 
-        JLabel lbl = new JLabel("Total: " + characterList.size() + " karakter  |  Siap");
-        lbl.setFont(AppTheme.FONT_MONO);
-        lbl.setForeground(AppTheme.TEXT_MUTED);
+        statusLabel = new JLabel("Total: " + characterList.size() + " karakter  |  Siap");
+        statusLabel.setFont(AppTheme.FONT_MONO);
+        statusLabel.setForeground(AppTheme.TEXT_MUTED);
 
         JLabel version = new JLabel(APP_VERSION);
         version.setFont(AppTheme.FONT_MONO);
         version.setForeground(AppTheme.TEXT_MUTED);
 
-        status.add(lbl, BorderLayout.WEST);
+        status.add(statusLabel, BorderLayout.WEST);
         status.add(version, BorderLayout.EAST);
         return status;
     }

@@ -8,6 +8,8 @@ import java.util.Objects;
  */
 public class CharacterManager {
 
+    public static final int MAX_CHARACTERS = 20;
+
     private final ArrayList<Character> characterList = new ArrayList<>();
 
     /**
@@ -19,14 +21,27 @@ public class CharacterManager {
      */
     public boolean addCharacter(Character character) {
         Objects.requireNonNull(character, "Karakter tidak boleh null");
-        if (findByName(character.getName()) != null) {
+        if (isNameTaken(character.getName())) {
             System.out.println("Gagal: karakter dengan nama '" + character.getName() + "' sudah ada.");
             return false;
+        }
+        if (characterList.size() >= MAX_CHARACTERS) {
+            throw new IllegalStateException("Daftar penuh: maksimal " + MAX_CHARACTERS + " karakter");
         }
 
         characterList.add(character);
         System.out.println("Karakter '" + character.getName() + "' berhasil ditambahkan.");
         return true;
+    }
+
+    /** Cek keunikan nama tanpa membedakan huruf besar/kecil. */
+    public boolean isNameTaken(String name) {
+        for (Character character : characterList) {
+            if (character.getName().equalsIgnoreCase(name)) {
+                return true;
+            }
+        }
+        return false;
     }
 
     /**
