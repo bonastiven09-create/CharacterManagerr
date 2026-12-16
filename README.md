@@ -1,28 +1,30 @@
-# Character Manager — TP8 (Java Visual SIH-6406)
+# Character Manager — TP10 (Java Visual SIH-6406)
 
-Project Java untuk mengelola dan menampilkan karakter melalui antarmuka grafis. TP8 berfokus pada daftar karakter dinamis, statistik rata-rata level, dan pemisahan peran Model-View.
+Project Java untuk menampilkan karakter dalam antarmuka grafis Swing dengan tema dan kartu karakter yang konsisten.
 
-## Bukti Output Program
+## TP10 — Tema dan Kartu Karakter
 
-Screenshot berikut menunjukkan output program di terminal:
+![Screenshot output terminal Character Manager TP10](screenshots/terminal-outputTP10.png)
 
-![Screenshot output terminal Character Manager](screenshots/terminal-outputTP8.png)
+### Screenshot
 
-## Aliran Data dan MVC
+terminal-output.png
 
-`Main` menyiapkan data karakter melalui `CharacterManager`, yang bertindak sebagai bagian Model untuk mengelola koleksi. `Main` lalu mengambil salinan koleksi dengan `getAllCharacters()` dan meneruskannya ke constructor `MainWindow`. `MainWindow` berperan sebagai View: ia mengiterasi data tersebut untuk menampilkan lima karakter dan menghitung rata-rata level. Dengan demikian, pengelolaan data berada di Model, sedangkan penyajian antarmuka berada di View dan `Main` mengoordinasikan keduanya.
+### Pemisahan Tema
 
-## Karakter Tambahan
+Warna disimpan di `AppTheme` agar seluruh tampilan memakai palet yang konsisten dan perubahan tema dapat dilakukan di satu tempat. `Character` adalah bagian Model yang menyimpan data serta aturan karakter, bukan detail presentasi seperti warna layar. Pemisahan ini menjaga Model tetap dapat digunakan tanpa Swing dan mencegah logika tampilan tersebar ke dalam data domain.
 
-- **Brisa** — HEALER, level 6: dipilih sebagai karakter pendukung dengan level lebih tinggi agar variasi tipe dan statistik di daftar lebih terlihat.
-- **Raka** — WARRIOR, level 2: dipilih sebagai petarung pemula; levelnya yang rendah memberi kontras dengan karakter level tinggi seperti Brisa.
+### Properti tambahan
+
+- **Tooltip berisi deskripsi role, HP, dan ATK:** memberi detail tambahan saat pengguna mengarahkan kursor tanpa membuat kartu utama lebih padat.
+- **Kartu level 1 dinonaktifkan:** menandai karakter pemula yang belum aktif dan membedakannya secara visual dari karakter siap pakai.
 
 ## Struktur Project
 
 ```text
 CharacterManager/
 ├── screenshots/
-│   └── terminal-outputTP8.png
+│   └── terminal-output.png
 ├── src/
 │   ├── Main.java
 │   └── com/
@@ -33,12 +35,13 @@ CharacterManager/
 │               │   ├── CharacterManager.java
 │               │   └── CharacterType.java
 │               └── view/
+│                   ├── AppTheme.java
 │                   └── MainWindow.java
 └── README.md
 ```
 
 ## Identitas
 
-- **Nama:** Bona Stiven Hutagalung
-- **NIM:** 253303621216
-- **Google Docs Bagian D TP8:** https://1drv.ms/w/c/1d78f010e614b050/IQA4VHDqHdyXRYKcDOky6ItPAY3Gw_KmXQ9RweXA3S98pIc?e=e5zeN4
+Nama: Bona stiven hutagalung
+NIM: 253303621216
+- **Google Docs Bagian D TP10:** (https://1drv.ms/w/c/1d78f010e614b050/IQB61vPn1ZGHQJy9U2p9Pl11ARt33mXZ1a3cn0l_xGH7jZY?e=4txpvV)
