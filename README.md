@@ -1,4 +1,4 @@
-# Character Manager — TP12 (Java Visual SIH-6406)
+# Character Manager — TP14 (Java Visual SIH-6406)
 
 TP12 menyempurnakan antarmuka Swing dengan wireframe yang terstruktur dan bar status. Perubahan ini berfokus pada susunan komponen menggunakan layout manager agar tampilan tetap rapi saat ukuran jendela berubah.
 
@@ -54,9 +54,53 @@ CharacterManager/
 │               │   └── CharacterType.java
 │               └── view/
 │                   ├── AppTheme.java
+│                   ├── CharacterFormPanel.java
 │                   └── MainWindow.java
 └── README.md
 ```
+
+## TP14 — Form Input, Validasi, dan MVC (v0.6)
+
+### Screenshot
+
+![Error nama kosong](screenshots/tp14-error-kosong.png)
+![Error nama duplikat](screenshots/tp14-error-duplikat.png)
+![Sukses dengan kartu baru](screenshots/tp14-sukses.png)
+
+### Letak aturan validasi
+
+| Aturan | Lapisan | Alasan |
+| --- | --- | --- |
+| Nama 3–20 karakter dan format huruf/angka | View | Membimbing pengguna saat mengetik |
+| Tambahan 1: tidak boleh spasi ganda dalam nama | View | Hanya menyangkut kerapian hasil ketikan |
+| Tambahan 2: daftar maksimal 20 karakter | Model (`CharacterManager`) | Batas koleksi harus berlaku untuk semua sumber data |
+| MAGE maksimal level 60 (mini-challenge) | Model (`Character`) | Aturan permainan; `CharacterFormPanel` hanya menampilkan pesannya |
+
+### Tabel uji
+
+Data awal berisi 8 karakter.
+
+| No | Input | Hasil diharapkan | Hasil nyata | Penangkap |
+| --- | --- | --- | --- | --- |
+| 1 | Nama kosong | Pesan wajib diisi | "Nama wajib diisi, contoh: Srikandi" | View |
+| 2 | Nama `Al` | Ditolak, terlalu pendek | "Nama harus 3 sampai 20 karakter" | View |
+| 3 | Nama `A!ka` | Ditolak, format salah | "Awali dengan huruf; hanya huruf, angka, spasi, ' atau -" | View |
+| 4 | Nama `Raden  Wijaya` (dua spasi) | Ditolak | "Gunakan satu spasi saja di antara kata" | View |
+| 5 | Nama `arjuna` | Ditolak, duplikat | "Nama 'arjuna' sudah dipakai, pilih nama lain" | View (bertanya ke Model) |
+| 6 | Level `150` | Ditolak | "Level harus angka bulat 1 sampai 99" | View |
+| 7 | Level `12abc` | Ditolak | "Level harus angka bulat 1 sampai 99" | View |
+| 8 | MAGE, level 61 | Ditolak | "MAGE tidak boleh level di atas 60" | Model |
+| 9 | MAGE, level 60 | Diterima | Kartu baru tampil | - |
+| 10 | Nama `  Srikandi  `, ARCHER, 10 | Diterima setelah `trim()` | Kartu baru tampil | - |
+| 11 | Karakter ke-21 | Ditolak | "Daftar penuh: maksimal 20 karakter" | Model |
+
+Catatan: pada awalnya `commitEdit()` menerima `12abc` sebagai 12, berbeda dari harapan. Perbaikannya, teks spinner diperiksa dulu dengan `matches("\\d+")` sebelum `commitEdit()`.
+
+### Kompromi sementara
+
+Pada sprint ini `ActionListener` di `CharacterFormPanel` dibuat minimal, hanya memanggil `submit()`. View juga masih memanggil `manager.addCharacter()` secara langsung, lalu meminta jendela menjalankan `refreshList()`. Cara ini membuat View mengurus alur penyimpanan sekaligus tampilan. Tanggung jawab tersebut sebaiknya dipindahkan ke Controller pada pertemuan berikutnya.
+
+**Analisis Bagian D (Google Docs):** [ISI LINK GOOGLE DOCS]
 
 ## Identitas
 
