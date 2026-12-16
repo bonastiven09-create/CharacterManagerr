@@ -22,6 +22,8 @@ public final class AppTheme {
     public static final Color TEXT_LIGHT = Color.WHITE; // teks di atas kartu berwarna
     public static final Color GOLD = Color.decode("#fdcb6e"); // aksen untuk karakter level tinggi
 
+    public static final Color ERROR = Color.decode("#ff7675"); // pesan dan border error
+
     // ---------- Font ----------
     public static final Font FONT_TITLE = new Font("SansSerif", Font.BOLD, 22); // judul layar
     public static final Font FONT_BODY = new Font("SansSerif", Font.PLAIN, 14); // isi kartu
@@ -34,6 +36,9 @@ public final class AppTheme {
             BorderFactory.createEmptyBorder(16, 16, 16, 16); // padding panel utama
     public static final Border CARD_BORDER =
             BorderFactory.createEmptyBorder(8, 12, 8, 12); // atas, kiri, bawah, kanan
+
+    public static final Border ERROR_BORDER =
+            BorderFactory.createLineBorder(ERROR, 2);
 
     private AppTheme() { } // class utilitas: konstruktor private mencegah new AppTheme()
 
@@ -53,6 +58,7 @@ public final class AppTheme {
             case WARRIOR: return "Warrior: jarak dekat, HP tinggi";
             case MAGE: return "Mage: serangan sihir, HP rendah";
             case ARCHER: return "Archer: jarak jauh, seimbang";
+            case HEALER: return "Healer: penyembuh, attack rendah";
             default: return "Role belum terdaftar";
         }
     }
