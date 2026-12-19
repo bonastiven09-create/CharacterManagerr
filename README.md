@@ -4,13 +4,9 @@ Project Java untuk mengelola dan menampilkan karakter melalui antarmuka grafis. 
 
 ## Bukti Output Program
 
-**Sebelum data diubah** (5 karakter, Rata-rata Level 4.0):
+Screenshot berikut menunjukkan output program di terminal:
 
-![MainWindow sebelum data diubah](screenshots/gui-sebelumTP8.png)
-
-**Sesudah data diubah** (level Raka diubah dari 2 menjadi 10, Rata-rata Level menjadi 5.6; perubahan sementara untuk pengujian):
-
-![MainWindow sesudah data diubah](screenshots/gui-sesudahTP8.png)
+![Screenshot output terminal Character Manager](screenshots/terminal-outputTP8.png)
 
 ## Aliran Data dan MVC
 
