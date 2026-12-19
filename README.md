@@ -4,9 +4,13 @@ Project Java untuk mengelola dan menampilkan karakter melalui antarmuka grafis. 
 
 ## Bukti Output Program
 
-Screenshot berikut menunjukkan output program di terminal:
+**Sebelum data diubah** (5 karakter, Rata-rata Level 4.0):
 
-![Screenshot output terminal Character Manager](screenshots/terminal-outputTP8.png)
+![MainWindow sebelum data diubah](screenshots/gui-sebelumTP8.png)
+
+**Sesudah data diubah** (level Raka diubah dari 2 menjadi 10, Rata-rata Level menjadi 5.6; perubahan sementara untuk pengujian):
+
+![MainWindow sesudah data diubah](screenshots/gui-sesudahTP8.png)
 
 ## Aliran Data dan MVC
 
@@ -41,4 +45,4 @@ CharacterManager/
 
 - **Nama:** Bona Stiven Hutagalung
 - **NIM:** 253303621216
-- **Google Docs Bagian D TP8:** https://1drv.ms/w/c/1d78f010e614b050/IQA4VHDqHdyXRYKcDOky6ItPAY3Gw_KmXQ9RweXA3S98pIc?e=e5zeN4
+- **Google Docs Bagian D TP8:** [Analisis GUI Swing dan MVC — TP8](https://docs.google.com/document/d/1CFZutZbmo20R1xyMzvzOTYwbzUvZViX0/edit?usp=sharing)
