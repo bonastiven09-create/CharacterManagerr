@@ -1,11 +1,33 @@
 package com.unpri.charactermanager.model;
 
+import java.util.Objects;
+
 /**
  * Merepresentasikan satu karakter dalam aplikasi Character Manager.
  * Menerapkan prinsip Encapsulation: semua atribut private,
  * akses hanya melalui getter/setter.
  */
 public class Character {
+
+    public static final int MIN_LEVEL = 1;
+    public static final int MAX_LEVEL = 99;
+    public static final int MAX_MAGE_LEVEL = 60;
+
+    // ===== ATURAN MODEL: berlaku untuk semua sumber data (form, JSON, database) =====
+    private static void validate(String name, CharacterType type, int level) {
+        if (name == null || name.trim().isEmpty()) {
+            throw new IllegalArgumentException("Nama tidak boleh kosong");
+        }
+        if (type == null) {
+            throw new IllegalArgumentException("Role harus dipilih");
+        }
+        if (level < MIN_LEVEL || level > MAX_LEVEL) {
+            throw new IllegalArgumentException("Level harus antara 1 dan 99");
+        }
+        if (type == CharacterType.MAGE && level > MAX_MAGE_LEVEL) {
+            throw new IllegalArgumentException("MAGE tidak boleh level di atas 60");
+        }
+    }
 
     // ===== ATRIBUT (private — tidak bisa diakses langsung dari luar class) =====
     private int id;
@@ -19,6 +41,7 @@ public class Character {
     // ===== CONSTRUCTOR 1: untuk membuat karakter BARU =====
     // Dipakai saat user membuat karakter dari form (belum punya id dari database)
     public Character(String name, CharacterType type, int level) {
+        validate(name, type, level);
         this.name = name;              // "this" merujuk ke atribut milik object ini
         this.type = type;
         this.level = level;
@@ -29,6 +52,7 @@ public class Character {
     // ===== CONSTRUCTOR 2: untuk MEMUAT karakter dari database =====
     // Dipakai saat data sudah ada (id dan statistik sudah final dari DB)
     public Character(int id, String name, CharacterType type, int level, int hitPoints, int attackPower) {
+        validate(name, type, level);
         this.id = id;
         this.name = name;
         this.type = type;
@@ -65,10 +89,12 @@ public class Character {
     }
 
     public void setName(String name) {
+        validate(name, type, level);
         this.name = name;
     }
 
     public void setType(CharacterType type) {
+        validate(name, type, level);
         this.type = type;
     }
 
@@ -88,9 +114,7 @@ public class Character {
     }
 
     public void setLevel(int level) {
-        if (level < 1) {                       // validasi: level tidak boleh kurang dari 1
-            throw new IllegalArgumentException("Level minimal adalah 1");
-        }
+        validate(name, type, level);
         this.level = level;
         this.hitPoints = calculateBaseHP();      // statistik dihitung ULANG setiap level berubah
         this.attackPower = calculateBaseAttack();
@@ -106,5 +130,22 @@ public class Character {
                ", hp=" + hitPoints +
                ", atk=" + attackPower +
                ", mana=" + mana + '}';
+    }
+
+    @Override
+    public boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
+        }
+        if (!(obj instanceof Character)) {
+            return false;
+        }
+        Character other = (Character) obj;
+        return Objects.equals(name, other.name);
+    }
+
+    @Override
+    public int hashCode() {
+        return Objects.hash(name);
     }
 }
