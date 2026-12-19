@@ -92,4 +92,4 @@ CharacterManager/
 
 - **Nama:** Bona Stiven Hutagalung
 - **NIM:** 253303621216
-- **Link:** https://1drv.ms/w/c/1d78f010e614b050/IQAnfXlazQ6CS6EnSZXTuV1mAaDVG5eEce3lhblKejLtSj8?e=8JE1N0
+- **Google Docs Bagian D:** [Analisis GUI dan MVC — TP5](https://docs.google.com/document/d/1PZDh0kzprqxOiSTvXFKerSKKpELEuF33/edit?usp=sharing)
