@@ -70,7 +70,7 @@ Pada sprint ini `ActionListener` di `CharacterFormPanel` dibuat minimal, hanya m
 
 ### Analisis Bagian D (Google Docs)
 
-https://docs.google.com/document/d/1DyGZ8TZFmy08HuXUjdJaQ7cUMa7XRZzZ/edit?usp=sharing&ouid=103863794016157285371&rtpof=true&sd=true
+https://docs.google.com/document/d/17GqQXSWQyl-z5BCJ7mKT-w3D4pZz0E5s/edit?usp=sharing&ouid=103863794016157285371&rtpof=true&sd=true
 
 
 ## Struktur Project
@@ -102,4 +102,4 @@ CharacterManager/
 
 - **Nama:** Bona Stiven Hutagalung
 - **NIM:** 253303621216
-- **Google Docs Bagian D TP14:** https://docs.google.com/document/d/1DyGZ8TZFmy08HuXUjdJaQ7cUMa7XRZzZ/edit?usp=sharing&ouid=103863794016157285371&rtpof=true&sd=true
+- **Google Docs Bagian D TP14:** https://docs.google.com/document/d/17GqQXSWQyl-z5BCJ7mKT-w3D4pZz0E5s/edit?usp=sharing&ouid=103863794016157285371&rtpof=true&sd=true
