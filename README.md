@@ -1,8 +1,180 @@
-# Character Manager — TP14 (Java Visual SIH-6406)
+# Character Manager — Java Visual SIH-6406
+
+Project Java untuk mengelola karakter permainan dengan antarmuka Swing. Project ini dikerjakan bertahap dari TP3 sampai TP14; setiap tahap dijelaskan di bagian masing-masing di bawah.
+
+## Daftar Isi
+
+- Link Google Docs Bagian D
+- TP3 — Enkapsulasi dan Statistik Karakter
+- TP5 — Kesetaraan, CRUD, dan Analisis Koleksi
+- TP8 — GUI Swing dan MVC
+- TP10 — Tema dan Kartu Karakter
+- TP12 — Layout Manager dan Bar Status
+- TP14 — Form Input, Validasi, dan MVC (v0.6)
+- Struktur Project
+- Identitas
+
+## Link Google Docs Bagian D
+
+| TP | Link |
+|---|---|
+| TP3 | https://docs.google.com/document/d/1xquHrk4-DgPOZqcNf4GbQGBOAJI3JGWp/edit?usp=sharing |
+| TP5 | https://docs.google.com/document/d/1PZDh0kzprqxOiSTvXFKerSKKpELEuF33/edit?usp=sharing |
+| TP8 | https://docs.google.com/document/d/1CFZutZbmo20R1xyMzvzOTYwbzUvZViX0/edit?usp=sharing |
+| TP10 | https://docs.google.com/document/d/1QkIhMVO9QOiMmxDzNUyWoZNTA980LMjB/edit?usp=sharing&ouid=103863794016157285371&rtpof=true&sd=true |
+| TP12 | https://docs.google.com/document/d/1DyGZ8TZFmy08HuXUjdJaQ7cUMa7XRZzZ/edit?usp=sharing&ouid=103863794016157285371&rtpof=true&sd=true |
+| TP14 | https://docs.google.com/document/d/17GqQXSWQyl-z5BCJ7mKT-w3D4pZz0E5s/edit?usp=sharing&ouid=103863794016157285371&rtpof=true&sd=true |
+
+## TP3 — Enkapsulasi dan Statistik Karakter
+
+Project Java sederhana untuk mengelola karakter menggunakan class dan enum dalam package modular. Program mendemonstrasikan encapsulation, perhitungan statistik berdasarkan level, serta fitur mana dan status hidup karakter.
+
+### Bukti Output Program
+
+Screenshot berikut menunjukkan output program di terminal, termasuk hasil pemeriksaan `isAlive()`:
+
+![Screenshot output terminal Character Manager](screenshots/terminal-outputTP3.png)
+
+## TP5 — Kesetaraan, CRUD, dan Analisis Koleksi
+
+Karakter memiliki nama, tipe, level, HP, attack, dan mana. Tipe karakter didefinisikan menggunakan enum `CharacterType`, sedangkan `CharacterManager` bertanggung jawab mengelola kumpulan karakter.
+
+### Fitur TP5
+
+**A. Kesetaraan Karakter dan Pencegahan Duplikat**
+
+- `Character.equals()` membandingkan karakter berdasarkan nama secara case-sensitive.
+- `hashCode()` menggunakan atribut nama agar konsisten dengan `equals()`.
+- `CharacterManager.addCharacter()` menolak karakter dengan nama yang sudah terdaftar.
+
+**B. Operasi CRUD dan Statistik**
+
+- Menambahkan karakter, mencari berdasarkan nama, dan menghapus berdasarkan nama.
+- Menghitung jumlah karakter melalui `getTotalCharacters()`.
+- Menghitung rata-rata level melalui `getAverageLevel()`.
+- Manager kosong menghasilkan rata-rata `0`, sehingga tidak terjadi pembagian dengan nol.
+
+**C. Pencarian dan Perhitungan Berdasarkan Tipe**
+
+- `findByType(CharacterType type)` mengembalikan list baru berisi karakter dengan tipe yang cocok.
+- `countByType(CharacterType type)` hanya mengembalikan jumlah (`int`), bukan list internal. Dengan begitu, pemanggil dapat memperoleh ringkasan tanpa akses langsung ke koleksi manager.
+
+**D. Salinan List dan Object Reference**
+
+- `getAllCharacters()` membuat defensive copy dari list internal. Menambahkan atau menghapus elemen pada list salinan tidak mengubah jumlah karakter di manager.
+- Salinan tersebut bersifat **shallow copy**: elemen karakter di dalamnya masih merujuk ke object yang sama. Karena itu, perubahan field sebuah karakter melalui reference lain tetap terlihat pada object yang dikelola manager.
+- Pengujian di `Main` membandingkan dua reference ke karakter Arjuna. Hasil `asli == duplikatReferensi` bernilai `true`; perubahan level melalui salah satunya terlihat melalui reference lainnya.
+
+### Analisis Pengujian TP5
+
+Screenshot berikut menunjukkan output pengujian TP5 di terminal:
+
+![Screenshot output terminal Character Manager TP5](screenshots/terminal-outputTP5.png)
+
+| Pengujian | Hasil yang ditunjukkan |
+| --- | --- |
+| Menambahkan nama yang sudah terdaftar | Penambahan ditolak dan total karakter tetap 3. |
+| Mencari karakter yang ada dan tidak ada | Merlin ditemukan; pencarian Zeus menghasilkan `null`. |
+| Menghitung rata-rata level | Rata-rata tiga karakter adalah `4.0`; manager kosong menghasilkan `0.0`. |
+| Mencari dan menghitung tipe `WARRIOR` | Arjuna ditemukan dan `countByType()` menghasilkan `1`. |
+| Menghapus Athena | Penghapusan berhasil; total karakter menjadi 2. |
+| Mengubah list hasil `getAllCharacters()` | Ukuran list salinan menjadi 3, sementara total manager tetap 2. |
+| Membandingkan object reference | Kedua reference menunjuk object yang sama; perubahan level terlihat dari keduanya. |
+
+### Menjalankan Program TP5
+
+Pastikan JDK sudah terpasang, lalu jalankan perintah berikut di PowerShell dari direktori utama project:
+
+```powershell
+New-Item -ItemType Directory -Force out | Out-Null
+javac -d out src/Main.java src/com/unpri/charactermanager/model/Character.java src/com/unpri/charactermanager/model/CharacterManager.java src/com/unpri/charactermanager/model/CharacterType.java
+java -cp out Main
+```
+
+Program mencetak hasil uji TP5 langsung ke terminal.
+
+## TP8 — GUI Swing dan MVC
+
+Project Java untuk mengelola dan menampilkan karakter melalui antarmuka grafis. TP8 berfokus pada daftar karakter dinamis, statistik rata-rata level, dan pemisahan peran Model-View.
+
+### Bukti Output Program
+
+**Sebelum data diubah** (5 karakter, Rata-rata Level 4.0):
+
+![MainWindow sebelum data diubah](screenshots/gui-sebelumTP8.png)
+
+**Sesudah data diubah** (level Raka diubah dari 2 menjadi 10, Rata-rata Level menjadi 5.6; perubahan sementara untuk pengujian):
+
+![MainWindow sesudah data diubah](screenshots/gui-sesudahTP8.png)
+
+### Aliran Data dan MVC
+
+`Main` menyiapkan data karakter melalui `CharacterManager`, yang bertindak sebagai bagian Model untuk mengelola koleksi. `Main` lalu mengambil salinan koleksi dengan `getAllCharacters()` dan meneruskannya ke constructor `MainWindow`. `MainWindow` berperan sebagai View: ia mengiterasi data tersebut untuk menampilkan lima karakter dan menghitung rata-rata level. Dengan demikian, pengelolaan data berada di Model, sedangkan penyajian antarmuka berada di View dan `Main` mengoordinasikan keduanya.
+
+### Karakter Tambahan
+
+- **Brisa** — HEALER, level 6: dipilih sebagai karakter pendukung dengan level lebih tinggi agar variasi tipe dan statistik di daftar lebih terlihat.
+- **Raka** — WARRIOR, level 2: dipilih sebagai petarung pemula; levelnya yang rendah memberi kontras dengan karakter level tinggi seperti Brisa.
+
+## TP10 — Tema dan Kartu Karakter
+
+Project Java untuk menampilkan karakter dalam antarmuka grafis Swing dengan tema dan kartu karakter yang konsisten.
+
+### Screenshot GUI
+
+![Screenshot GUI Character Manager TP10](screenshots/gui-character-manager-tp10.png)
+
+### Pemisahan Tema
+
+Warna disimpan di `AppTheme` agar seluruh tampilan memakai palet yang konsisten dan perubahan tema dapat dilakukan di satu tempat. `Character` adalah bagian Model yang menyimpan data serta aturan karakter, bukan detail presentasi seperti warna layar. Pemisahan ini menjaga Model tetap dapat digunakan tanpa Swing dan mencegah logika tampilan tersebar ke dalam data domain.
+
+### Properti Tambahan
+
+- **Tooltip berisi deskripsi role, HP, dan ATK:** memberi detail tambahan saat pengguna mengarahkan kursor tanpa membuat kartu utama lebih padat.
+- **Kartu level 1 dinonaktifkan:** menandai karakter pemula yang belum aktif dan membedakannya secara visual dari karakter siap pakai.
+
+## TP12 — Layout Manager dan Bar Status
+
+TP12 menyempurnakan antarmuka Swing dengan wireframe yang terstruktur dan bar status. Perubahan ini berfokus pada susunan komponen menggunakan layout manager agar tampilan tetap rapi saat ukuran jendela berubah.
+
+### Wireframe MainWindow v0.5
+
+```text
++------------------------------------------------------------------+
+| JPanel header — BorderLayout.NORTH                               |
+|   JLabel judul                                                   |
++-----------------------------------------------+------------------+
+| JScrollPane — BorderLayout.CENTER             | JPanel legenda   |
+|   JPanel kartu karakter                       | BorderLayout.EAST|
+|   GridLayout(0, 1)                            | BoxLayout Y_AXIS |
+|                                               |                  |
++-----------------------------------------------+------------------+
+| JPanel status — BorderLayout.SOUTH                               |
+|   BorderLayout: status kiri, versi kanan                         |
++------------------------------------------------------------------+
+```
+
+### Praktik Layout dan Bar Status
+
+- Panel utama menggunakan `BorderLayout`: header ditempatkan di utara, daftar kartu yang dapat digulir di tengah, legenda role di timur, dan bar status di selatan.
+- Daftar karakter berada di dalam `JScrollPane`; kartu disusun satu kolom menggunakan `GridLayout(0, 1)`.
+- Legenda role menggunakan `BoxLayout` pada sumbu Y, sehingga chip role tersusun vertikal.
+- Bar status menggunakan `BorderLayout`: pesan status berada di kiri dan versi aplikasi di kanan. Saat jendela diperlebar, kedua label tetap di ujung masing-masing dan ruang tambahan mengisi bagian tengah.
+- Konstanta `APP_VERSION` yang sama dipakai untuk judul jendela dan label versi agar nilainya konsisten. Bar status menggunakan `FONT_MONO` dan `TEXT_MUTED` dari `AppTheme`.
+
+### Tampilan Program
+
+Screenshot menunjukkan jendela Character Manager v0.5 dengan daftar karakter yang dapat digulir, legenda role, pesan status di kiri, dan versi di kanan.
+
+![Character Manager v0.5 dengan bar status](screenshots/sebelumTP12.png)
+
+![Character Manager v0.5 dengan bar status (sesudah update)](screenshots/sesudahTP12update.png)
+
+## TP14 — Form Input, Validasi, dan MVC (v0.6)
 
 TP14 menambahkan form input karakter dengan validasi pada antarmuka Swing (v0.6). Aturan data dijaga di Model, sedangkan View menampilkan pesan kesalahan di dekat form.
 
-## Wireframe MainWindow v0.6
+### Wireframe MainWindow v0.6
 
 ```text
 +------------------------------------------------------------------+
@@ -15,69 +187,77 @@ TP14 menambahkan form input karakter dengan validasi pada antarmuka Swing (v0.6)
 +------------------------------------------------------------------+
 ```
 
-## TP14 — Form Input, Validasi, dan MVC (v0.6)
+### Screenshot Pengujian
 
-### Screenshot
-
-**Error nama kosong**
+**1. Error nama kosong**
 
 ![Error nama kosong](screenshots/tp14-error-kosong.png)
 
-**Error nama duplikat**
+**2. Error nama duplikat**
 
 ![Error nama duplikat](screenshots/tp14-error-duplikat.png)
 
-**Sukses dengan kartu baru**
+**3. Berhasil menambahkan karakter baru**
 
 ![Sukses dengan kartu baru](screenshots/tp14-sukses.png)
 
-### Spinner level
+### Spinner Level
 
-Level diatur dengan `JSpinner` yang memakai `SpinnerNumberModel` dengan rentang 1 sampai 99 (`Character.MIN_LEVEL` dan `Character.MAX_LEVEL`). Teks yang bukan angka bulat, atau angka di luar rentang, ditolak dengan pesan error di bawah form.
+Level diatur menggunakan `JSpinner` yang memakai `SpinnerNumberModel` dengan rentang 1 sampai 99 (`Character.MIN_LEVEL` dan `Character.MAX_LEVEL`).
 
-### Letak aturan validasi
+Teks yang bukan angka bulat atau angka di luar rentang akan ditolak dan menampilkan pesan kesalahan di bawah form.
+
+### Letak Aturan Validasi
 
 | Aturan | Lapisan | Alasan |
 |---|---|---|
 | Nama 3–20 karakter dan format huruf/angka | View | Membimbing pengguna saat mengetik |
-| Tambahan 1: tidak boleh spasi ganda dalam nama | View | Hanya menyangkut kerapian hasil ketikan |
-| Tambahan 2: daftar maksimal 20 karakter | Model (`CharacterManager`) | Batas koleksi harus berlaku untuk semua sumber data |
-| MAGE maksimal level 60 (mini-challenge) | Model (`Character`) | Aturan permainan; `CharacterFormPanel` hanya menampilkan pesannya |
+| Tidak boleh spasi ganda dalam nama | View | Menjaga kerapian hasil ketikan |
+| Daftar maksimal 20 karakter | Model (`CharacterManager`) | Batas koleksi harus berlaku untuk semua sumber data |
+| MAGE maksimal level 60 | Model (`Character`) | Aturan permainan; `CharacterFormPanel` hanya menampilkan pesannya |
 
-### Tabel uji
+### Tabel Pengujian
 
-Data awal berisi 8 karakter. Kolom "Hasil nyata" diambil dari hasil pengujian langsung pada form.
+Data awal berisi 8 karakter. Kolom hasil nyata diambil dari hasil pengujian langsung pada form.
 
-| No | Input | Hasil diharapkan | Hasil nyata | Penangkap |
+| No. | Input | Hasil yang Diharapkan | Hasil Nyata | Penangkap |
 |---|---|---|---|---|
 | 1 | Nama kosong | Ditolak, pesan wajib diisi | Periksa: Nama wajib diisi, contoh: Srikandi | View |
-| 2 | Nama `Al` | Ditolak, terlalu pendek | Periksa: Nama harus 3 sampai 20 karakter | View |
-| 3 | Nama `A!ka` | Ditolak, format salah | Periksa: Awali dengan huruf; hanya huruf, angka, spasi, ' atau - | View |
-| 4 | Nama `Raden  Wijaya` (dua spasi) | Ditolak | Periksa: Gunakan satu spasi saja di antara kata | View |
-| 5 | Nama `arjuna` (sudah ada) | Ditolak, duplikat | Periksa: Nama 'arjuna' sudah dipakai, pilih nama lain | View (bertanya ke Model) |
-| 6 | Level `150` | Ditolak | Periksa: Level harus angka bulat 1 sampai 99 | View |
-| 7 | Level `12abc` | Ditolak | Periksa: Level harus angka bulat 1 sampai 99 | View |
-| 8 | MAGE, level `61` | Ditolak | Periksa: MAGE tidak boleh level di atas 60 | Model |
-| 9 | MAGE, level `60` | Diterima | Kartu baru tampil | — |
-| 10 | Nama `  Srikandi  ` (spasi di tepi), ARCHER, level `10` | Diterima setelah `trim()` | Kartu baru tampil | — |
+| 2 | Nama Al | Ditolak, terlalu pendek | Periksa: Nama harus 3 sampai 20 karakter | View |
+| 3 | Nama A!ka | Ditolak, format salah | Periksa: Awali dengan huruf; hanya huruf, angka, spasi, ' atau - | View |
+| 4 | Nama Raden Wijaya (dua spasi) | Ditolak | Periksa: Gunakan satu spasi saja di antara kata | View |
+| 5 | Nama arjuna (sudah ada) | Ditolak, duplikat | Periksa: Nama 'arjuna' sudah dipakai, pilih nama lain | View (bertanya ke Model) |
+| 6 | Level 150 | Ditolak | Periksa: Level harus angka bulat 1 sampai 99 | View |
+| 7 | Level 12abc | Ditolak | Periksa: Level harus angka bulat 1 sampai 99 | View |
+| 8 | MAGE, level 61 | Ditolak | Periksa: MAGE tidak boleh level di atas 60 | Model |
+| 9 | MAGE, level 60 | Diterima | Kartu baru tampil | — |
+| 10 | Nama Srikandi (spasi di tepi), ARCHER, level 10 | Diterima setelah `trim()` | Kartu baru tampil | — |
 | 11 | Karakter ke-21 (daftar sudah 20) | Ditolak | Periksa: Daftar penuh: maksimal 20 karakter | Model |
 
-Catatan: pada awalnya `commitEdit()` menerima `12abc` sebagai `12`, berbeda dari harapan. Perbaikannya, teks spinner diperiksa dulu dengan `matches("\\d+")` sebelum `commitEdit()`.
+**Catatan pengujian:** Pada awalnya, `commitEdit()` menerima input `12abc` sebagai `12`, berbeda dari hasil yang diharapkan. Perbaikannya, teks spinner diperiksa terlebih dahulu menggunakan `matches("\\d+")` sebelum `commitEdit()` dijalankan.
 
-### Kompromi sementara
+### Kompromi Sementara
 
-Pada sprint ini `ActionListener` di `CharacterFormPanel` dibuat minimal, hanya memanggil `submit()`. View juga masih memanggil `manager.addCharacter()` secara langsung, lalu meminta jendela menjalankan `refreshList()`. Cara ini membuat View mengurus alur penyimpanan sekaligus tampilan. Tanggung jawab tersebut sebaiknya dipindahkan ke Controller pada pertemuan berikutnya.
+Pada sprint ini, `ActionListener` di `CharacterFormPanel` dibuat minimal dan hanya memanggil `submit()`.
 
-### Analisis Bagian D (Google Docs)
-
-https://docs.google.com/document/d/17GqQXSWQyl-z5BCJ7mKT-w3D4pZz0E5s/edit?usp=sharing&ouid=103863794016157285371&rtpof=true&sd=true
-
+View juga masih memanggil `manager.addCharacter()` secara langsung, lalu meminta jendela menjalankan `refreshList()`. Cara ini membuat View mengurus alur penyimpanan sekaligus tampilan. Tanggung jawab tersebut sebaiknya dipindahkan ke Controller pada pertemuan berikutnya.
 
 ## Struktur Project
 
 ```text
 CharacterManager/
 ├── screenshots/
+│   ├── gui-character-manager-tp10.png
+│   ├── gui-sebelumTP8.png
+│   ├── gui-sesudahTP8.png
+│   ├── sebelumTP12.png
+│   ├── sesudahTP12update.png
+│   ├── terminal-outputTP3.png
+│   ├── terminal-outputTP5.png
+│   ├── terminal-outputTP8.png
+│   ├── terminal-outputTP10.png
+│   ├── terminal-outputTP12.png
+│   ├── terminal-outputTP12update.png
 │   ├── tp14-error-kosong.png
 │   ├── tp14-error-duplikat.png
 │   └── tp14-sukses.png
@@ -101,4 +281,4 @@ CharacterManager/
 
 - **Nama:** Bona Stiven Hutagalung
 - **NIM:** 253303621216
-- **Google Docs Bagian D TP14:** https://docs.google.com/document/d/17GqQXSWQyl-z5BCJ7mKT-w3D4pZz0E5s/edit?usp=sharing&ouid=103863794016157285371&rtpof=true&sd=true
+- **Mata Kuliah:** Java Visual SIH-6406
