@@ -4,11 +4,9 @@ Project Java untuk menampilkan karakter dalam antarmuka grafis Swing dengan tema
 
 ## TP10 — Tema dan Kartu Karakter
 
-![Screenshot output terminal Character Manager TP10](screenshots/terminal-outputTP10.png)
+### Screenshot GUI
 
-### Screenshot
-
-terminal-output.png
+![Screenshot GUI Character Manager TP10](screenshots/gui-character-manager-tp10.png)
 
 ### Pemisahan Tema
 
@@ -24,7 +22,8 @@ Warna disimpan di `AppTheme` agar seluruh tampilan memakai palet yang konsisten 
 ```text
 CharacterManager/
 ├── screenshots/
-│   └── terminal-output.png
+│   ├── gui-character-manager-tp10.png
+│   └── terminal-output-tp3/5/8.png
 ├── src/
 │   ├── Main.java
 │   └── com/
@@ -42,6 +41,7 @@ CharacterManager/
 
 ## Identitas
 
-Nama: Bona stiven hutagalung
+Nama: Bona Stiven Hutagalung
 NIM: 253303621216
-- **Google Docs Bagian D TP10:** (https://1drv.ms/w/c/1d78f010e614b050/IQB61vPn1ZGHQJy9U2p9Pl11ARt33mXZ1a3cn0l_xGH7jZY?e=4txpvV)
+
+- **Google Docs Bagian D TP10:** https://docs.google.com/document/d/1QkIhMVO9QOiMmxDzNUyWoZNTA980LMjB/edit?usp=sharing&ouid=103863794016157285371&rtpof=true&sd=true
