@@ -23,7 +23,6 @@ Warna disimpan di `AppTheme` agar seluruh tampilan memakai palet yang konsisten 
 CharacterManager/
 ├── screenshots/
 │   ├── gui-character-manager-tp10.png
-│   └── terminal-output-tp3/5/8.png
 ├── src/
 │   ├── Main.java
 │   └── com/
