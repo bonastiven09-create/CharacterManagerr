@@ -78,7 +78,6 @@ https://docs.google.com/document/d/17GqQXSWQyl-z5BCJ7mKT-w3D4pZz0E5s/edit?usp=sh
 ```text
 CharacterManager/
 ├── screenshots/
-│   ├── terminal-outputTP3.png ... terminal-outputTP12update.png
 │   ├── tp14-error-kosong.png
 │   ├── tp14-error-duplikat.png
 │   └── tp14-sukses.png
