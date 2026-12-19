@@ -29,4 +29,4 @@ CharacterrManager/
 
 - **Nama:** Bona Stiven Hutagalung
 - **NIM:** 253303621216
-- **Google Docs Bagian D:** (https://1drv.ms/w/c/1d78f010e614b050/IQBYTKmJetBFRK0xc6kyhGRBAT2Zuwmc2ocx07QIgF1dN5c?e=79BVXX)
+- **Google Docs Bagian D:** [Analisis Desain Character Manager — TP3](https://docs.google.com/document/d/1xquHrk4-DgPOZqcNf4GbQGBOAJI3JGWp/edit?usp=sharing)
