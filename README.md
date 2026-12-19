@@ -34,15 +34,15 @@ Screenshot menunjukkan jendela Character Manager v0.5 dengan daftar karakter yan
 ![Screenshot output terminal Character Manager](screenshots/terminal-outputTP5.png)
 ![Screenshot output terminal Character Manager](screenshots/terminal-outputTP8.png)
 ![Screenshot output terminal Character Manager](screenshots/terminal-outputTP10.png)
-![Character Manager v0.5 dengan bar status](screenshots/terminal-outputTP12.png)
-![Character Manager v0.5 dengan bar status](screenshots/terminal-outputTP12update.png)
+![Character Manager v0.5 dengan bar status](screenshots/sebelumTP12.png)
+![Character Manager v0.5 dengan bar status](screenshots/sesudahTP12update.png)
 
 ## Struktur Project
 
 ```text
 CharacterManager/
 ├── screenshots/
-│   └── terminal-output.png
+│   └── sebelum/sesudahTP12.png
 ├── src/
 │   ├── Main.java
 │   └── com/
@@ -62,4 +62,4 @@ CharacterManager/
 
 - **Nama:** Bona Stiven Hutagalung
 - **NIM:** 253303621216
-- **Link:** https://1drv.ms/w/c/1d78f010e614b050/IQDp0EqCajPxR5xtBSTByi9XAQ8jsh1Ym_CfVPMTYoUD__Q?e=pcJWD8
+- **Google Docs Bagian D TP12:** https://docs.google.com/document/d/1DyGZ8TZFmy08HuXUjdJaQ7cUMa7XRZzZ/edit?usp=sharing&ouid=103863794016157285371&rtpof=true&sd=true
