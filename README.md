@@ -1,10 +1,7 @@
-# Character Manager — TP14 (Java Visual SIH-6406)
-
+Character Manager — TP14 (Java Visual SIH-6406)
 TP14 menambahkan form input karakter dengan validasi pada antarmuka Swing (v0.6). Aturan data dijaga di Model, sedangkan View menampilkan pesan kesalahan di dekat form.
 
-## Wireframe MainWindow v0.6
-
-```text
+Wireframe MainWindow v0.6
 +------------------------------------------------------------------+
 | NORTH  : judul, jumlah karakter, statistik (GridLayout 2x2)      |
 +-----------------------------------------------+------------------+
@@ -13,69 +10,53 @@ TP14 menambahkan form input karakter dengan validasi pada antarmuka Swing (v0.6)
 | SOUTH  : CharacterFormPanel (Nama, Role, Level, Tambah, error)   |
 |          bar status: pesan di kiri, versi di kanan               |
 +------------------------------------------------------------------+
-```
+TP14 — Form Input, Validasi, dan MVC (v0.6)
+Screenshot
+Error nama kosong
 
-## TP14 — Form Input, Validasi, dan MVC (v0.6)
+Error nama kosong
 
-### Screenshot
+Error nama duplikat
 
-**Error nama kosong**
+Error nama duplikat
 
-![Error nama kosong](screenshots/tp14-error-kosong.png)
+Sukses dengan kartu baru
 
-**Error nama duplikat**
+Sukses dengan kartu baru
 
-![Error nama duplikat](screenshots/tp14-error-duplikat.png)
+Spinner level
+Level diatur dengan JSpinner yang memakai SpinnerNumberModel dengan rentang 1 sampai 99 (Character.MIN_LEVEL dan Character.MAX_LEVEL). Teks yang bukan angka bulat, atau angka di luar rentang, ditolak dengan pesan error di bawah form.
 
-**Sukses dengan kartu baru**
-
-![Sukses dengan kartu baru](screenshots/tp14-sukses.png)
-
-### Spinner level
-
-Level diatur dengan `JSpinner` yang memakai `SpinnerNumberModel` dengan rentang 1 sampai 99 (`Character.MIN_LEVEL` dan `Character.MAX_LEVEL`). Teks yang bukan angka bulat, atau angka di luar rentang, ditolak dengan pesan error di bawah form.
-
-### Letak aturan validasi
-
-| Aturan | Lapisan | Alasan |
-|---|---|---|
-| Nama 3–20 karakter dan format huruf/angka | View | Membimbing pengguna saat mengetik |
-| Tambahan 1: tidak boleh spasi ganda dalam nama | View | Hanya menyangkut kerapian hasil ketikan |
-| Tambahan 2: daftar maksimal 20 karakter | Model (`CharacterManager`) | Batas koleksi harus berlaku untuk semua sumber data |
-| MAGE maksimal level 60 (mini-challenge) | Model (`Character`) | Aturan permainan; `CharacterFormPanel` hanya menampilkan pesannya |
-
-### Tabel uji
-
+Letak aturan validasi
+Aturan	Lapisan	Alasan
+Nama 3–20 karakter dan format huruf/angka	View	Membimbing pengguna saat mengetik
+Tambahan 1: tidak boleh spasi ganda dalam nama	View	Hanya menyangkut kerapian hasil ketikan
+Tambahan 2: daftar maksimal 20 karakter	Model (CharacterManager)	Batas koleksi harus berlaku untuk semua sumber data
+MAGE maksimal level 60 (mini-challenge)	Model (Character)	Aturan permainan; CharacterFormPanel hanya menampilkan pesannya
+Tabel uji
 Data awal berisi 8 karakter. Kolom "Hasil nyata" diambil dari hasil pengujian langsung pada form.
 
-| No | Input | Hasil diharapkan | Hasil nyata | Penangkap |
-|---|---|---|---|---|
-| 1 | Nama kosong | Ditolak, pesan wajib diisi | Periksa: Nama wajib diisi, contoh: Srikandi | View |
-| 2 | Nama `Al` | Ditolak, terlalu pendek | Periksa: Nama harus 3 sampai 20 karakter | View |
-| 3 | Nama `A!ka` | Ditolak, format salah | Periksa: Awali dengan huruf; hanya huruf, angka, spasi, ' atau - | View |
-| 4 | Nama `Raden  Wijaya` (dua spasi) | Ditolak | Periksa: Gunakan satu spasi saja di antara kata | View |
-| 5 | Nama `arjuna` (sudah ada) | Ditolak, duplikat | Periksa: Nama 'arjuna' sudah dipakai, pilih nama lain | View (bertanya ke Model) |
-| 6 | Level `150` | Ditolak | Periksa: Level harus angka bulat 1 sampai 99 | View |
-| 7 | Level `12abc` | Ditolak | Periksa: Level harus angka bulat 1 sampai 99 | View |
-| 8 | MAGE, level `61` | Ditolak | Periksa: MAGE tidak boleh level di atas 60 | Model |
-| 9 | MAGE, level `60` | Diterima | Kartu baru tampil | — |
-| 10 | Nama `  Srikandi  ` (spasi di tepi), ARCHER, level `10` | Diterima setelah `trim()` | Kartu baru tampil | — |
-| 11 | Karakter ke-21 (daftar sudah 20) | Ditolak | Periksa: Daftar penuh: maksimal 20 karakter | Model |
+No	Input	Hasil diharapkan	Hasil nyata	Penangkap
+1	Nama kosong	Ditolak, pesan wajib diisi	Periksa: Nama wajib diisi, contoh: Srikandi	View
+2	Nama Al	Ditolak, terlalu pendek	Periksa: Nama harus 3 sampai 20 karakter	View
+3	Nama A!ka	Ditolak, format salah	Periksa: Awali dengan huruf; hanya huruf, angka, spasi, ' atau -	View
+4	Nama Raden  Wijaya (dua spasi)	Ditolak	Periksa: Gunakan satu spasi saja di antara kata	View
+5	Nama arjuna (sudah ada)	Ditolak, duplikat	Periksa: Nama 'arjuna' sudah dipakai, pilih nama lain	View (bertanya ke Model)
+6	Level 150	Ditolak	Periksa: Level harus angka bulat 1 sampai 99	View
+7	Level 12abc	Ditolak	Periksa: Level harus angka bulat 1 sampai 99	View
+8	MAGE, level 61	Ditolak	Periksa: MAGE tidak boleh level di atas 60	Model
+9	MAGE, level 60	Diterima	Kartu baru tampil	—
+10	Nama  Srikandi  (spasi di tepi), ARCHER, level 10	Diterima setelah trim()	Kartu baru tampil	—
+11	Karakter ke-21 (daftar sudah 20)	Ditolak	Periksa: Daftar penuh: maksimal 20 karakter	Model
+Catatan: pada awalnya commitEdit() menerima 12abc sebagai 12, berbeda dari harapan. Perbaikannya, teks spinner diperiksa dulu dengan matches("\\d+") sebelum commitEdit().
 
-Catatan: pada awalnya `commitEdit()` menerima `12abc` sebagai `12`, berbeda dari harapan. Perbaikannya, teks spinner diperiksa dulu dengan `matches("\\d+")` sebelum `commitEdit()`.
+Kompromi sementara
+Pada sprint ini ActionListener di CharacterFormPanel dibuat minimal, hanya memanggil submit(). View juga masih memanggil manager.addCharacter() secara langsung, lalu meminta jendela menjalankan refreshList(). Cara ini membuat View mengurus alur penyimpanan sekaligus tampilan. Tanggung jawab tersebut sebaiknya dipindahkan ke Controller pada pertemuan berikutnya.
 
-### Kompromi sementara
-
-Pada sprint ini `ActionListener` di `CharacterFormPanel` dibuat minimal, hanya memanggil `submit()`. View juga masih memanggil `manager.addCharacter()` secara langsung, lalu meminta jendela menjalankan `refreshList()`. Cara ini membuat View mengurus alur penyimpanan sekaligus tampilan. Tanggung jawab tersebut sebaiknya dipindahkan ke Controller pada pertemuan berikutnya.
-
-### Analisis Bagian D (Google Docs)
-
+Analisis Bagian D (Google Docs)
 https://docs.google.com/document/d/17GqQXSWQyl-z5BCJ7mKT-w3D4pZz0E5s/edit?usp=sharing&ouid=103863794016157285371&rtpof=true&sd=true
 
-
-## Struktur Project
-
-```text
+Struktur Project
 CharacterManager/
 ├── screenshots/
 │   ├── terminal-outputTP3.png ... terminal-outputTP12update.png
@@ -96,10 +77,7 @@ CharacterManager/
 │                   ├── CharacterFormPanel.java
 │                   └── MainWindow.java
 └── README.md
-```
-
-## Identitas
-
-- **Nama:** Bona Stiven Hutagalung
-- **NIM:** 253303621216
-- **Google Docs Bagian D TP14:** https://docs.google.com/document/d/17GqQXSWQyl-z5BCJ7mKT-w3D4pZz0E5s/edit?usp=sharing&ouid=103863794016157285371&rtpof=true&sd=true
+Identitas
+Nama: Bona Stiven Hutagalung
+NIM: 253303621216
+Google Docs Bagian D TP14: https://docs.google.com/document/d/17GqQXSWQyl-z5BCJ7mKT-w3D4pZz0E5s/edit?usp=sharing&ouid=103863794016157285371&rtpof=true&sd=true
