@@ -31,7 +31,14 @@ TP14 menambahkan form input karakter dengan validasi pada antarmuka Swing (v0.6)
 
 ![Sukses dengan kartu baru](screenshots/tp14-sukses.png)
 
+<<<<<<< HEAD
 ### Bukti Conventional Commits
+=======
+
+![bukti](Conventional Commits.png)
+
+### Spinner level
+>>>>>>> 95a1550 (docs: tambah screenshot dan perbarui README TP14)
 
 ![Bukti Conventional Commits](Conventional%20Commits.png)
 
