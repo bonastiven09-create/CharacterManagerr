@@ -1,18 +1,37 @@
 # Character Manager — Java Visual SIH-6406
 
-Project Java untuk mengelola karakter permainan dengan antarmuka Swing. Project ini dikerjakan bertahap dari TP3 sampai TP14; setiap tahap dijelaskan di bagian masing-masing di bawah.
+Aplikasi desktop Java Swing untuk mengelola karakter permainan. Proyek dikerjakan bertahap dari TP3 sampai TP14, dan branch `main` berisi gabungan seluruh sprint (versi **v0.6**).
+
+## Fitur Versi Akhir
+
+- Daftar karakter berbentuk kartu berwarna sesuai role, dengan tooltip dan legenda.
+- Statistik total karakter, rata-rata level, level tertinggi, dan variasi role.
+- Form tambah karakter (nama, role, level) dengan validasi dan pesan kesalahan.
+- Maksimal 20 karakter, nama unik, dan level MAGE maksimal 60.
 
 ## Daftar Isi
 
-- Link Google Docs Bagian D
-- TP3 — Enkapsulasi dan Statistik Karakter
-- TP5 — Kesetaraan, CRUD, dan Analisis Koleksi
-- TP8 — GUI Swing dan MVC
-- TP10 — Tema dan Kartu Karakter
-- TP12 — Layout Manager dan Bar Status
-- TP14 — Form Input, Validasi, dan MVC (v0.6)
-- Struktur Project
-- Identitas
+- [Menjalankan Program](#menjalankan-program)
+- [Link Google Docs Bagian D](#link-google-docs-bagian-d)
+- [Riwayat Sprint](#riwayat-sprint)
+- [TP3 — Enkapsulasi dan Statistik Karakter](#tp3--enkapsulasi-dan-statistik-karakter)
+- [TP5 — Kesetaraan, CRUD, dan Analisis Koleksi](#tp5--kesetaraan-crud-dan-analisis-koleksi)
+- [TP8 — GUI Swing dan MVC](#tp8--gui-swing-dan-mvc)
+- [TP10 — Tema dan Kartu Karakter](#tp10--tema-dan-kartu-karakter)
+- [TP12 — Layout Manager dan Bar Status](#tp12--layout-manager-dan-bar-status)
+- [TP14 — Form Input, Validasi, dan MVC (v0.6)](#tp14--form-input-validasi-dan-mvc-v06)
+- [Arsip Screenshot](#arsip-screenshot)
+- [Struktur Project](#struktur-project)
+- [Identitas](#identitas)
+
+## Menjalankan Program
+
+Pastikan JDK sudah terpasang, lalu jalankan dari folder utama project:
+
+```bash
+javac -encoding UTF-8 -d out -sourcepath src src/Main.java
+java -cp out Main
+```
 
 ## Link Google Docs Bagian D
 
@@ -24,6 +43,17 @@ Project Java untuk mengelola karakter permainan dengan antarmuka Swing. Project 
 | TP10 | https://docs.google.com/document/d/1QkIhMVO9QOiMmxDzNUyWoZNTA980LMjB/edit?usp=sharing&ouid=103863794016157285371&rtpof=true&sd=true |
 | TP12 | https://docs.google.com/document/d/1DyGZ8TZFmy08HuXUjdJaQ7cUMa7XRZzZ/edit?usp=sharing&ouid=103863794016157285371&rtpof=true&sd=true |
 | TP14 | https://docs.google.com/document/d/17GqQXSWQyl-z5BCJ7mKT-w3D4pZz0E5s/edit?usp=sharing&ouid=103863794016157285371&rtpof=true&sd=true |
+
+## Riwayat Sprint
+
+| Sprint | TP | Isi utama | Branch |
+|---|---|---|---|
+| 1 | TP3 | Model karakter, enum, enkapsulasi | [`sprint-1-theming`](https://github.com/bonastiven09-create/CharacterManagerr/tree/sprint-1-theming) |
+| 2 | TP5 | CRUD, `equals()`/`hashCode()`, analisis koleksi | [`sprint-2-theming`](https://github.com/bonastiven09-create/CharacterManagerr/tree/sprint-2-theming) |
+| 3 | TP8 | GUI Swing pertama dan Model-View | [`sprint-3-theming`](https://github.com/bonastiven09-create/CharacterManagerr/tree/sprint-3-theming) |
+| 4 | TP10 | `AppTheme` dan kartu karakter | [`sprint-4-theming`](https://github.com/bonastiven09-create/CharacterManagerr/tree/sprint-4-theming) |
+| 5 | TP12 | Layout manager, legenda, bar status | [`sprint-5-theming`](https://github.com/bonastiven09-create/CharacterManagerr/tree/sprint-5-theming) |
+| 6 | TP14 | Form input dan validasi | [`sprint-6-theming`](https://github.com/bonastiven09-create/CharacterManagerr/tree/sprint-6-theming) |
 
 ## TP3 — Enkapsulasi dan Statistik Karakter
 
@@ -81,17 +111,18 @@ Screenshot berikut menunjukkan output pengujian TP5 di terminal:
 | Mengubah list hasil `getAllCharacters()` | Ukuran list salinan menjadi 3, sementara total manager tetap 2. |
 | Membandingkan object reference | Kedua reference menunjuk object yang sama; perubahan level terlihat dari keduanya. |
 
-### Menjalankan Program TP5
+### Menjalankan Pengujian TP5
 
-Pastikan JDK sudah terpasang, lalu jalankan perintah berikut di PowerShell dari direktori utama project:
+`Main` di branch `main` sudah membuka GUI. Untuk melihat output pengujian TP5 di terminal, pindah ke branch sprint 2:
 
-```powershell
-New-Item -ItemType Directory -Force out | Out-Null
-javac -d out src/Main.java src/com/unpri/charactermanager/model/Character.java src/com/unpri/charactermanager/model/CharacterManager.java src/com/unpri/charactermanager/model/CharacterType.java
-java -cp out Main
+```bash
+git checkout sprint-2-theming
+javac -encoding UTF-8 -d out-tp5 -sourcepath src src/Main.java
+java -cp out-tp5 Main
+git checkout main
 ```
 
-Program mencetak hasil uji TP5 langsung ke terminal.
+> Sejak TP14, `addCharacter()` memeriksa duplikat lewat `isNameTaken()` yang tidak membedakan huruf besar/kecil.
 
 ## TP8 — GUI Swing dan MVC
 
@@ -164,11 +195,19 @@ TP12 menyempurnakan antarmuka Swing dengan wireframe yang terstruktur dan bar st
 
 ### Tampilan Program
 
-Screenshot menunjukkan jendela Character Manager v0.5 dengan daftar karakter yang dapat digulir, legenda role, pesan status di kiri, dan versi di kanan.
+Screenshot menunjukkan Character Manager v0.5 dengan daftar karakter yang dapat digulir, legenda role, pesan status di kiri, dan versi di kanan.
+
+**Tampilan awal dengan bar status**
 
 ![Character Manager v0.5 dengan bar status](screenshots/sebelumTP12.png)
 
-![Character Manager v0.5 dengan bar status (sesudah update)](screenshots/sesudahTP12update.png)
+**Setelah ditambah panel statistik**
+
+![Character Manager v0.5 dengan panel statistik](screenshots/sesudahTP12update.png)
+
+**Jendela diperbesar** (kartu melebar, status dan versi tetap di ujung)
+
+![Character Manager v0.5 saat jendela diperbesar](screenshots/sesudahTP12perbesar.png)
 
 ## TP14 — Form Input, Validasi, dan MVC (v0.6)
 
@@ -200,6 +239,10 @@ TP14 menambahkan form input karakter dengan validasi pada antarmuka Swing (v0.6)
 **3. Berhasil menambahkan karakter baru**
 
 ![Sukses dengan kartu baru](screenshots/tp14-sukses.png)
+
+### Bukti Conventional Commits
+
+![Riwayat Git dengan format Conventional Commits](screenshots/conventional-commits.png)
 
 ### Spinner Level
 
@@ -242,15 +285,28 @@ Pada sprint ini, `ActionListener` di `CharacterFormPanel` dibuat minimal dan han
 
 View juga masih memanggil `manager.addCharacter()` secara langsung, lalu meminta jendela menjalankan `refreshList()`. Cara ini membuat View mengurus alur penyimpanan sekaligus tampilan. Tanggung jawab tersebut sebaiknya dipindahkan ke Controller pada pertemuan berikutnya.
 
+## Arsip Screenshot
+
+File berikut adalah salinan dari gambar yang sudah tampil di atas, disimpan dengan nama lama dari sprint sebelumnya.
+
+| File | Sama dengan |
+|---|---|
+| [terminal-outputTP8.png](screenshots/terminal-outputTP8.png) | GUI TP8 sebelum data diubah |
+| [terminal-outputTP10.png](screenshots/terminal-outputTP10.png) | GUI TP10 |
+| [terminal-outputTP12.png](screenshots/terminal-outputTP12.png) | GUI TP12 tampilan awal |
+| [terminal-outputTP12update.png](screenshots/terminal-outputTP12update.png) | GUI TP12 dengan panel statistik |
+
 ## Struktur Project
 
 ```text
-CharacterManager/
+CharacterManagerr/
 ├── screenshots/
+│   ├── conventional-commits.png
 │   ├── gui-character-manager-tp10.png
 │   ├── gui-sebelumTP8.png
 │   ├── gui-sesudahTP8.png
 │   ├── sebelumTP12.png
+│   ├── sesudahTP12perbesar.png
 │   ├── sesudahTP12update.png
 │   ├── terminal-outputTP3.png
 │   ├── terminal-outputTP5.png
@@ -258,22 +314,21 @@ CharacterManager/
 │   ├── terminal-outputTP10.png
 │   ├── terminal-outputTP12.png
 │   ├── terminal-outputTP12update.png
-│   ├── tp14-error-kosong.png
 │   ├── tp14-error-duplikat.png
+│   ├── tp14-error-kosong.png
 │   └── tp14-sukses.png
 ├── src/
 │   ├── Main.java
-│   └── com/
-│       └── unpri/
-│           └── charactermanager/
-│               ├── model/
-│               │   ├── Character.java
-│               │   ├── CharacterManager.java
-│               │   └── CharacterType.java
-│               └── view/
-│                   ├── AppTheme.java
-│                   ├── CharacterFormPanel.java
-│                   └── MainWindow.java
+│   └── com/unpri/charactermanager/
+│       ├── model/
+│       │   ├── Character.java
+│       │   ├── CharacterManager.java
+│       │   └── CharacterType.java
+│       └── view/
+│           ├── AppTheme.java
+│           ├── CharacterFormPanel.java
+│           └── MainWindow.java
+├── .classpath
 └── README.md
 ```
 
