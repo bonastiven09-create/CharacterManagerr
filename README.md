@@ -35,7 +35,9 @@ Screenshot menunjukkan jendela Character Manager v0.5 dengan daftar karakter yan
 
 >>>>>>> 6e291a8 (Update sprint 5)
 ![Character Manager v0.5 dengan bar status](screenshots/sebelumTP12.png)
+>>>>>>> 
 ![Character Manager v0.5 dengan bar status perkecil](screenshots/sesudahTP12update.png)
+
 ![Character Manager v0.5 dengan bar status perbesar](sesudahTP12perbesar.png)
 
 ## Struktur Project
