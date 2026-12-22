@@ -38,7 +38,7 @@ Screenshot menunjukkan jendela Character Manager v0.5 dengan daftar karakter yan
 >>>>>>> 
 ![Character Manager v0.5 dengan bar status perkecil](screenshots/sesudahTP12update.png)
 
-![Character Manager v0.5 dengan bar status perbesar](sesudahTP12perbesar.png)
+![Character Manager v0.5 dengan bar status perbesar](screenshots/sesudahTP12perbesar.png)
 
 ## Struktur Project
 
