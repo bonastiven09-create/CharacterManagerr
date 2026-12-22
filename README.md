@@ -43,4 +43,4 @@ CharacterManager/
 Nama: Bona Stiven Hutagalung
 NIM: 253303621216
 
-- **Google Docs Bagian D TP10:** https://docs.google.com/document/d/1QkIhMVO9QOiMmxDzNUyWoZNTA980LMjB/edit?usp=sharing&ouid=103863794016157285371&rtpof=true&sd=true
+- **Google Docs Bagian D TP10:** [Analisis TP10: Character Manager v0.4](https://docs.google.com/document/d/1QkIhMVO9QOiMmxDzNUyWoZNTA980LMjB/edit?)usp=sharing&ouid=103863794016157285371&rtpof=true&sd=true
